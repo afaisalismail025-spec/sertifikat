@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generator Sertifikat — Workshop Hari Guru Nasional DDI</title>
+
+  <!-- Font sertifikat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@800&family=Playfair+Display:wght@600;700;800&family=Inter:wght@400;600;700;800&family=IM+Fell+English:ital@1&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Generator Sertifikat DDI <span>Workshop Hari Guru Nasional</span></h1>
+    <p>Ubah hanya <b>nama penerima</b> → unduh PDF → data otomatis tersimpan ke Google Spreadsheet.</p>
+  </header>
+
+  <main class="app-main">
+
+    <!-- ============ FORM ============ -->
+    <section class="card form-card">
+      <h2>Formulir Nama</h2>
+
+      <label for="input-nama">Nama pada Sertifikat</label>
+      <input type="text" id="input-nama" value="A. Faisal Ismail, S.Pd.I"
+             placeholder="cth: A. Faisal Ismail, S.Pd.I" autocomplete="off">
+
+      <label for="input-pembuat">Nama Anda (pembuat / pengisi sertifikat)</label>
+      <input type="text" id="input-pembuat" placeholder="cth: Panitia / Admin Yayasan">
+
+      <label class="checkbox">
+        <input type="checkbox" id="chk-simpan" checked>
+        Simpan ke daftar spreadsheet setelah unduh PDF
+      </label>
+
+      <div class="btn-row">
+        <button id="btn-terapkan" class="btn ghost" type="button">Terapkan Nama</button>
+        <button id="btn-pdf" class="btn primary" type="button">⬇ Unduh PDF</button>
+      </div>
+
+      <p id="status" class="status" role="status"></p>
+    </section>
+
+    <!-- ============ PREVIEW SERTIFIKAT ============ -->
+    <section class="card preview-card">
+      <h2>Pratinjau Sertifikat</h2>
+      <div class="cert-viewport" id="cert-viewport">
+        <div class="cert-stage" id="cert-stage">
+
+          <!-- ==== Kanvas sertifikat 1122×794 (A4 landscape) ==== -->
+          <div class="certificate" id="certificate">
+
+            <!-- Ornamen -->
+            <div class="corner corner-tl"></div>
+            <div class="corner corner-br"></div>
+            <svg class="deco deco-tr" viewBox="0 0 360 320" aria-hidden="true">
+              <circle cx="352" cy="150" r="120" fill="#14395E"/>
+              <circle cx="352" cy="150" r="96" fill="none" stroke="#ffffff" stroke-width="3"/>
+              <circle cx="352" cy="150" r="80" fill="none" stroke="#ffffff" stroke-width="2"/>
+              <path d="M150 45 A70 70 0 0 1 240 -25" stroke="#5A6570" stroke-width="16" fill="none"/>
+              <path d="M205 78 A110 110 0 0 1 330 -20" stroke="#F6A821" stroke-width="26" fill="none" stroke-linecap="round"/>
+              <path d="M180 15 A95 95 0 0 1 300 -55" stroke="#2E77C6" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <circle cx="150" cy="42" r="9" fill="#5A6570"/>
+              <circle cx="255" cy="8" r="7" fill="#F6A821"/>
+              <circle cx="300" cy="22" r="11" fill="#14395E"/>
+              <circle cx="205" cy="118" r="9" fill="#2E77C6"/>
+              <circle cx="332" cy="98" r="8" fill="#F6A821"/>
+            </svg>
+            <svg class="deco deco-bl" viewBox="0 0 360 320" aria-hidden="true">
+              <circle cx="8" cy="170" r="120" fill="#14395E"/>
+              <circle cx="8" cy="170" r="96" fill="none" stroke="#ffffff" stroke-width="3"/>
+              <circle cx="8" cy="170" r="80" fill="none" stroke="#ffffff" stroke-width="2"/>
+              <path d="M210 275 A70 70 0 0 1 120 345" stroke="#5A6570" stroke-width="16" fill="none"/>
+              <path d="M155 242 A110 110 0 0 1 30 340" stroke="#F6A821" stroke-width="26" fill="none" stroke-linecap="round"/>
+              <path d="M180 305 A95 95 0 0 1 60 375" stroke="#2E77C6" stroke-width="14" fill="none" stroke-linecap="round"/>
+              <circle cx="210" cy="278" r="9" fill="#5A6570"/>
+              <circle cx="105" cy="312" r="7" fill="#F6A821"/>
+              <circle cx="60" cy="298" r="11" fill="#14395E"/>
+              <circle cx="155" cy="202" r="9" fill="#2E77C6"/>
+              <circle cx="28" cy="222" r="8" fill="#F6A821"/>
+            </svg>
+
+            <!-- Logo DDI -->
+            <svg class="cert-logo" viewBox="0 0 120 120" aria-label="Logo DDI">
+              <circle cx="60" cy="60" r="58" fill="#178F42"/>
+              <circle cx="60" cy="60" r="53" fill="none" stroke="#ffffff" stroke-width="1.4"/>
+              <circle cx="60" cy="46" r="24" fill="none" stroke="#F6C400" stroke-width="13" stroke-dasharray="6.5 5"/>
+              <circle cx="60" cy="46" r="15" fill="#0E6B2F"/>
+              <path d="M48 40 h24 M48 46 h24 M52 52 h16" stroke="#ffffff" stroke-width="1.6"/>
+              <text x="60" y="86" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="20" fill="#ffffff">DDI</text>
+              <path id="logoArc" d="M16 66 A46 46 0 0 0 104 66" fill="none"/>
+              <text font-family="Inter, sans-serif" font-size="8.2" font-weight="700" fill="#ffffff" letter-spacing="0.4">
+                <textPath href="#logoArc" startOffset="50%" text-anchor="middle">AMUD DA'WAH WAL IRSYAD</textPath>
+              </text>
+              <path d="M14 62 l8 -6 l4 8 z M106 62 l-8 -6 l-4 8 z" fill="#ffffff"/>
+            </svg>
+
+            <!-- Isi teks (TIDAK BOLEH DIUBAH kecuali nama) -->
+            <h1 class="cert-title">SERTIFIKAT</h1>
+            <h2 class="cert-subtitle">PENGHARGAAN</h2>
+            <p class="cert-to">Diberikan kepada:</p>
+
+            <div class="cert-name-wrap">
+              <div class="cert-name" id="cert-name">A. Faisal Ismail, S.Pd.I</div>
+            </div>
+
+            <p class="cert-as">Sebagai:</p>
+            <div class="cert-pill">PESERTA WORKSHOP HARI GURU NASIONAL</div>
+
+            <p class="cert-body">
+              &ldquo;Wellness Emotional Freedom Technique (WEFT) untuk Pendidikan Berkualtas
+              oleh Safwan Yusuf, S.Ag.,C.MH.,CM.NNLP.,C.MPh, CHt, CT.SDI, C.Cp, C.ET
+              pada Hari Kamis, 26 November 2026 di Aula DDI Mattoanging yang dilaksanakan
+              oleh Yayasan Darul Falah Pondok Pesantren DDI Mattoanging Bantaeng
+            </p>
+
+            <!-- Tanda tangan + stempel -->
+            <div class="cert-sign">
+              <svg class="cert-stamp" viewBox="0 0 160 160" aria-hidden="true">
+                <circle cx="80" cy="80" r="76" fill="none" stroke="#4A5FA5" stroke-width="2.4" opacity="0.85"/>
+                <circle cx="80" cy="80" r="67" fill="none" stroke="#4A5FA5" stroke-width="1.2" opacity="0.85"/>
+                <path id="stampArc" d="M80 80 m-56 0 a56 56 0 1 1 112 0" fill="none"/>
+                <text font-family="Georgia, serif" font-size="10.4" fill="#4A5FA5" letter-spacing="0.6" opacity="0.9">
+                  <textPath href="#stampArc" startOffset="50%" text-anchor="middle">PONDOK PESANTREN DDI MATTOANGING BANTAENG</textPath>
+                </text>
+                <circle cx="80" cy="74" r="17" fill="none" stroke="#4A5FA5" stroke-width="8" stroke-dasharray="4.4 3.6" opacity="0.8"/>
+                <circle cx="80" cy="74" r="9" fill="#4A5FA5" opacity="0.25"/>
+                <text x="80" y="104" text-anchor="middle" font-family="Montserrat, sans-serif" font-weight="800" font-size="15" fill="#4A5FA5" opacity="0.9">DDI</text>
+                <path id="stampArc2" d="M80 80 m-50 0 a50 50 0 0 0 100 0" fill="none" transform="rotate(180 80 80)"/>
+              </svg>
+
+              <svg class="cert-ttd" viewBox="0 0 270 120" aria-hidden="true">
+                <path d="M28 96 C 34 52, 44 22, 56 24 C 72 28, 58 74, 74 80 C 94 86, 112 44, 124 26
+                         C 132 14, 136 62, 156 74 C 178 86, 198 58, 214 64 C 236 72, 246 88, 256 76"
+                      stroke="#111" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+                <path d="M150 34 C 168 22, 190 26, 202 44" stroke="#111" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+              </svg>
+
+              <div class="cert-sign-text">
+                <strong>HUSNUL HULUK, S.Pd.I.,M.Pd</strong>
+                <span>KETUA YAYASAN</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DAFTAR ============ -->
+    <section class="card daftar-card">
+      <div class="daftar-head">
+        <h2>Daftar Pembuat / Pemasang Nama Sertifikat</h2>
+        <button id="btn-refresh" class="btn ghost" type="button">↻ Muat Ulang</button>
+      </div>
+      <p class="daftar-src">Sumber data: <code>Google Spreadsheet ID 1ROAkZjmF_pE4K1FzR3O9LYv3Orh8Zk5AeHoN3N2X8PQ</code></p>
+      <div class="table-wrap">
+        <table id="tabel-daftar">
+          <thead>
+            <tr><th>No</th><th>Waktu</th><th>Nama pada Sertifikat</th><th>Dibuat oleh</th></tr>
+          </thead>
+          <tbody id="tbody-daftar">
+            <tr><td colspan="4" class="empty">Memuat data…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">Yayasan Darul Falah · Pondok Pesantren DDI Mattoanging Bantaeng</footer>
+
+  <!-- Library PDF -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+  <script src="js/config.js"></script>
+  <script src="js/sheets.js"></script>
+  <script src="js/certificate.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
